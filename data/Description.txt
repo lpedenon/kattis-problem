@@ -1,0 +1,26 @@
+SAMPLE TESTS
+------------
+sample01.in: Case insensitivity for cities and priority (p) ordering
+sample02.in: Code string (S) ordering and timestamp ordering
+sample03.in: large-size random test combining all sorting rules.
+
+SECRET TESTS
+------------
+secret1.in: max size test (100 items) with wide priority range
+secret2.in: Large test (94 items) emphasizing code string lexicographic ordering across character ranges
+secret3.in: Medium size test with single-character cities 
+secret4.in: Mid-range test focusing on code string prefix comparisons and mixed case cities
+secret5.in: Large size test with emphasis on timestamp tie-breaking within same priority groups
+secret6.in: Large size testing code ordering transitions between digits, uppercase, and lowercase
+secret7.in: Testing with diverse city name lengths and code string complexity variations
+secret8.in: Emphasizing priority boundary conditions and extreme timestamp values
+secret9.in: Short code strings and testing code ordering edge cases, comparing to max value
+secret10.in: Minimal test with compact dataset focusing on core sorting rules
+secret11.in: Test with emphasis on city case-insensitive comparisons 
+secret12.in: Testing priority distribution and code string length variations
+secret13.in: Large test (87 items) with comprehensive coverage of all sorting criteria
+secret14.in: Small-medium test emphasizing code string ordering with mixed alphanumeric patterns
+secret15.in: Same priority, same City, same code, different timestamp edge case
+secret16.in: Same priority, same City, different code edge case
+secret17.in: Same priority, same City, same code, different timestamp edge case but with case insensitivity for cities
+secret18.in: Different priorities testing
