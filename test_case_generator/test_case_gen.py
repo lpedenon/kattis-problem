@@ -9,17 +9,17 @@ MAX_T = 10**18
 
 # sorting logic
 def rank_char(c: str) -> int:
-    """Ranking for S: digits < uppercase < lowercase.
-    digits: 0-9
-    uppercase: 10-35
-    lowercase: 36-61
+    """Ranking for S: lowercase < uppercase < digits.
+    lowercase: 0-25
+    uppercase: 26-51
+    digits: 52-61
     """
-    if "0" <= c <= "9":
-        return ord(c) - ord("0")
+    if "a" <= c <= "z":
+        return ord(c) - ord("a")
     if "A" <= c <= "Z":
-        return 10 + ord(c) - ord("A")
-    # lowercase
-    return 36 + ord(c) - ord("a")
+        return 26 + ord(c) - ord("A")
+    # digits
+    return 52 + ord(c) - ord("0")
 
 
 def code_key(s: str) -> Tuple[int, ...]:
@@ -32,22 +32,6 @@ def sort_items(items: List[Tuple[int, str, str, int]]) -> List[Tuple[int, str, s
         items,
         key=lambda x: (x[0], x[1].lower(), code_key(x[2]), x[3]),
     )
-
-'''
-Example
-Given items:
-(0, "Paris", "9Z", 5)
-(0, "paris", "9Z", 3)
-(0, "Paris", "A0", 4)
-Sorting:
-All have priority 0 (tie)
-All cities are "paris" (case-insensitive, tie)
-Compare codes: code_key("9Z") = (9, 35) vs code_key("A0") = (10, 0)
-(9, 35) < (10, 0), so "9Z" comes before "A0"
-For same code "9Z", compare timestamps: 3 < 5
-Result: (0, "paris", "9Z", 3), (0, "Paris", "9Z", 5), (0, "Paris", "A0", 4)
-This implements the problem's sorting rules and is used to generate the expected output (.ans files) for test cases.
-'''
 
 # random data generation
 def rand_city(rng: random.Random, min_len=1, max_len=12) -> str:
@@ -104,7 +88,7 @@ def add_edge_cases(items: List[Tuple[int, str, str, int]], used_keys: set):
         (5, "PaRiS", "Code0", 9),
     ]
 
-    # Code ordering: digits < upper < lower, plus prefix cases
+    # Code ordering: lowercase < upper < digits, plus prefix cases
     edge_samples += [
         (10, "City", "0", 1),
         (10, "City", "9", 2),
