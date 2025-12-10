@@ -148,8 +148,8 @@ def generate(case_type: str, seed: int, basename: str):
             fin.write(f"{p} {c} {s} {t}\n")
 
     with open(ans_name, "w", encoding="utf-8") as fans:
-        for p, c, s, t in sorted_items:
-            fans.write(f"{p} {c} {s} {t}\n")
+        lines = [f"{p} {c} {s} {t}" for p, c, s, t in sorted_items]
+        fans.write("\n".join(lines))
 
 
 def main():
